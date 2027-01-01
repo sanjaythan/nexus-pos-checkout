@@ -1,6 +1,6 @@
 # NEXUS POS — The Autonomous Retail Checkout System
 
-An AI-powered, barcode-free self-checkout terminal built with **Few-Shot Transfer Learning**, **OpenCV**, and **Streamlit**. Designed to solve the retail cold-start problem, NEXUS POS enables store managers to enroll brand-new SKUs using just 15 multi-angle frames and retrain the classification head on CPU in under 2 seconds—without retraining a heavy object detection backbone.
+An AI-powered, barcode-free self-checkout terminal built with **Few-Shot Transfer Learning**, **OpenCV**, and **Streamlit**. Designed to solve the retail cold-start problem, NEXUS POS enables store managers to enroll brand-new SKUs using just 15 multi-angle frames and retrain the classification head on CPU in under 2 seconds without requiring retraining a heavy object detection backbone.
 
 ## Key Features used in this project
 

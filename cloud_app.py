@@ -200,7 +200,7 @@ with tab_checkout:
 
     @st.fragment
     def live_scanner_panel():
-                c_t1, c_t2 = st.columns([1, 1.5])
+        c_t1, c_t2 = st.columns([1, 1.5])
         with c_t1:
             scanner_active = st.toggle("Enable Scanner", value=True, key="scan_toggle")
         with c_t2:

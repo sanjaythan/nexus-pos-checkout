@@ -200,8 +200,18 @@ with tab_checkout:
 
     @st.fragment
     def live_scanner_panel():
-        thresh = st.slider("Confidence (%)", 60, 99, 80) / 100.0
-        snap = camera_input_live(debounce=900, key="checkout_live")
+                c_t1, c_t2 = st.columns([1, 1.5])
+        with c_t1:
+            scanner_active = st.toggle("Enable Scanner", value=True, key="scan_toggle")
+        with c_t2:
+            thresh = st.slider("Confidence (%)", 60, 99, 80, label_visibility="collapsed") / 100.0
+
+        if not scanner_active:
+            st.info("Scanner paused. Toggle 'Enable Scanner' to resume optical detection.")
+            return
+
+        snap = camera_input_live(debounce=900, show_controls=False, key="checkout_live")
+
         hud = st.empty()
         if snap and st.session_state.classifier is not None:
             pil = Image.open(snap)

@@ -197,9 +197,11 @@ with tab_admin:
                     st.success("Model compiled!")
 with tab_checkout:
     col1, col2 = st.columns([1.3, 1], gap="large")
-    with col1:
-        thresh = st.slider("Confidence (%)", 60, 99, 80) / 100.0 
-        snap= camera_input_live(debounce=1200, key="checkout_live")
+
+    @st.fragment
+    def live_scanner_panel():
+        thresh = st.slider("Confidence (%)", 60, 99, 80) / 100.0
+        snap = camera_input_live(debounce=900, key="checkout_live")
         hud = st.empty()
         if snap and st.session_state.classifier is not None:
             pil = Image.open(snap)
@@ -220,11 +222,16 @@ with tab_checkout:
                     item = st.session_state.cart.setdefault(pred, {"price": p, "qty": 0})
                     item["qty"] += 1
                     st.session_state.checkout_stage = "scanning"
+                    st.rerun()
             else:
                 st.session_state.hold, st.session_state.seen = 0, None
                 color, msg = (148, 163, 184), "READY TO SCAN"
             draw_modern_reticle(bgr, x1, y1, x2, y2, color, msg)
             hud.image(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB), use_container_width=True)
+            gc.collect()
+
+    with col1:
+        live_scanner_panel()
 
     with col2:
         skus = [k for k in st.session_state.prices if k.lower() != "background"]

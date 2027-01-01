@@ -515,8 +515,9 @@ with tab_checkout:
     render_bill()
 
 # Poll WebRTC background thread for newly scanned items and refresh cart
-if checkout_ctx.state.playing and checkout_ctx.video_processor:
-    while checkout_ctx.state.playing:
+@st.fragment(run_every=0.5)
+def sync_webrtc_cart():
+    if checkout_ctx.state.playing and checkout_ctx.video_processor:
         new_items = []
         with checkout_ctx.video_processor.lock:
             if checkout_ctx.video_processor.scanned_events:
@@ -534,4 +535,4 @@ if checkout_ctx.state.playing and checkout_ctx.video_processor:
                 st.session_state.checkout_stage = "scanning"
             st.rerun()
 
-        time.sleep(0.35)
+sync_webrtc_cart()

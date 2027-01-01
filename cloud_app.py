@@ -198,7 +198,8 @@ with tab_admin:
 with tab_checkout:
     col1, col2 = st.columns([1.3, 1], gap="large")
     with col1:
-        thresh = st.slider("Confidence (%)", 60, 99, 80) / 100.0 = camera_input_live(debounce=1200, key="checkout_live")
+        thresh = st.slider("Confidence (%)", 60, 99, 80) / 100.0 
+        snap= camera_input_live(debounce=1200, key="checkout_live")
         hud = st.empty()
         if snap and st.session_state.classifier is not None:
             pil = Image.open(snap)

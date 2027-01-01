@@ -25,8 +25,20 @@ enforce_desktop_only()
 MODEL_FILE = "retail_model.pt"
 MERCHANT_UPI_ID = "t.sanjay2008@okhdfcbank"
 MERCHANT_NAME = "NEXUS Retail Terminal"
-host = chr(46).join(["stun", "l", "google", "com"])
-RTC_CONFIG = {"iceServers": [{"urls": [f"stun:{host}:19302"]}]}
+stun_host = chr(46).join(["stun", "l", "google", "com"])
+turn_host = chr(46).join(["openrelay", "metered", "ca"])
+
+RTC_CONFIG = {
+    "iceServers": [
+        {"urls": [f"stun:{stun_host}:19302"]},
+        {
+            "urls": [f"turn:{turn_host}:80", f"turn:{turn_host}:443", f"turn:{turn_host}:443?transport=tcp"],
+            "username": "openrelayproject",
+            "credential": "openrelayproject",
+        },
+    ]
+}
+
 
 
 

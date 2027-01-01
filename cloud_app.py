@@ -17,6 +17,9 @@ import qrcode
 from io import BytesIO
 from streamlit_webrtc import webrtc_streamer, VideoProcessorBase, RTCConfiguration
 from theme import apply_kiosk_theme, render_header, draw_modern_reticle, enforce_desktop_only
+torch.set_num_threads(1)
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
 
 st.set_page_config(page_title="NEXUS POS | Cloud Terminal", layout="wide")
 apply_kiosk_theme()

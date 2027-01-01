@@ -1,8 +1,7 @@
 --extra-index-url https://download.pytorch.org/whl/cpu
 streamlit
 opencv-python-headless
-streamlit-webrtc
-av
+streamlit-camera-input-live
 torch
 torchvision
 numpy

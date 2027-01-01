@@ -19,7 +19,7 @@ st.set_page_config(page_title="NEXUS POS | Smart Checkout", layout="wide")
 apply_kiosk_theme()
 
 MODEL_FILE = "retail_model.pt"
-MERCHANT_UPI_ID = "t.sanjay2008@okhdfcbank"
+MERCHANT_UPI_ID = "#######@#######"
 MERCHANT_NAME = "NEXUS Retail Terminal"
 
 # 4 Authorized Store Admins (SHA-256 Hashed Passwords Only)

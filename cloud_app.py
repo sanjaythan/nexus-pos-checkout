@@ -19,7 +19,7 @@ import qrcode
 from io import BytesIO
 from camera_input_live import camera_input_live
 from theme import apply_kiosk_theme, render_header, draw_modern_reticle, enforce_desktop_only
-
+import gc
 st.set_page_config(page_title="NEXUS POS | Cloud Terminal", layout="wide")
 apply_kiosk_theme()
 enforce_desktop_only()

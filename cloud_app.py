@@ -175,7 +175,7 @@ with tab_admin:
                     st.session_state.capture_target = lbl.strip()
                     st.session_state.capture_price = prc
             if st.toggle("Enable Enrollment Camera", key="admin_cam_on"):
-                snap = camera_input_live(debounce=450, key="admin_live")
+                snap = camera_input_live(debounce=1200, key="admin_live")
                 if snap and st.session_state.capture_left > 0:
                     pil = Image.open(snap)
                     w, h = pil.size
@@ -199,7 +199,7 @@ with tab_checkout:
     col1, col2 = st.columns([1.3, 1], gap="large")
     with col1:
         thresh = st.slider("Confidence (%)", 60, 99, 80) / 100.0
-        snap = camera_input_live(debounce=450, key="checkout_live")
+         = camera_input_live(debounce=1200, key="checkout_live")
         hud = st.empty()
         if snap and st.session_state.classifier is not None:
             pil = Image.open(snap)
